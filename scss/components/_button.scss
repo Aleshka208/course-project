@@ -1,0 +1,64 @@
+.knopka {
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+  border-radius: 25px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+
+  &--zheltaya { background: $amber; color: $bg; &:hover { background: $amber-dark; } }
+  &--kontur { border: 2px solid $muted; &.knopka--bolshaya { padding: 0 clamp(12px, 1.3889vw, 20px); } color: $muted; &:hover { border-color: $white; color: $white; } }
+  &--malenkaya { height: 44px; padding: 0 20px; font-size: 16px; }
+  &--bolshaya {
+    height: 70px;
+    padding: 0 clamp(20px, 2.9167vw, 42px);
+    font-size: clamp(18px, 1.6667vw, 24px);
+    line-height: 1.1;
+  }
+}
+
+.ssylka-vse {
+  display: inline-grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(18px, 1.6667vw, 24px);
+  color: $amber;
+  transition: color 0.2s;
+
+  &:hover { color: $amber-dark; }
+  &:hover .ikonka { filter: brightness(0.62); }
+}
+
+.podrobnee {
+  display: inline-grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 10px;
+  height: 33px;
+  padding: 0 11px 0 15px;
+  border-radius: 35px;
+  background: $amber-dark;
+  color: $amber;
+  font-size: 18px;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+
+  &:hover { background: $amber; color: $bg; }
+  &:hover .ikonka { filter: brightness(0.08); }
+}
+
+@include do($bp-xs) {
+  .knopka--bolshaya {
+    height: auto;
+    min-height: 60px;
+    padding: 10px 24px;
+    white-space: normal;
+    text-align: center;
+  }
+}

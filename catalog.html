@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Комплюкс — компьютеры, ноутбуки и рабочие станции с прямых складов производителей.">
+  <title>Все товары — КОМПЛЮКС</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="shapka">
+  <div class="container shapka__vnutri">
+    <input class="shapka__pereklyuchatel" type="checkbox" id="menu">
+    <a class="brend" href="index.html"><img src="icons/logo.png" alt=""><span>КОМП<span class="zhelty">ЛЮКС</span></span></a>
+    <label class="shapka__burger" for="menu" aria-label="Меню"></label>
+    <nav class="shapka__menyu"><a class="shapka__ssylka" href="index.html">Главная</a><a class="shapka__ssylka" href="about.html">Почему мы?</a><a class="shapka__ssylka" aria-current="page" href="catalog.html">Товары</a><a class="shapka__ssylka" href="services.html">Услуги</a></nav>
+    <a class="knopka knopka--zheltaya knopka--malenkaya shapka__knopka" href="catalog.html">Каталог</a>
+  </div>
+</header>
+<main class="magazin">
+<section class="container zagolovok"><p class="zagolovok__metka">КАТАЛОГ</p><h1 class="zagolovok__nazvanie">Все <span class="zhelty">товары</span></h1></section>
+<section aria-label="Фильтры" class="container filtry"><span class="filtr"><input class="filtr__pereklyuchatel" type="radio" name="f" id="f-all" checked><label class="filtr__podpis" for="f-all">Все</label></span><span class="filtr"><input class="filtr__pereklyuchatel" type="radio" name="f" id="f-desktop"><label class="filtr__podpis" for="f-desktop">Desktop</label></span><span class="filtr"><input class="filtr__pereklyuchatel" type="radio" name="f" id="f-laptop"><label class="filtr__podpis" for="f-laptop">Ноутбук</label></span><span class="filtr"><input class="filtr__pereklyuchatel" type="radio" name="f" id="f-station"><label class="filtr__podpis" for="f-station">Рабочая станция</label></span><span class="filtr"><input class="filtr__pereklyuchatel" type="radio" name="f" id="f-mini"><label class="filtr__podpis" for="f-mini">Мини-пк</label></span>
+    <span class="filtr"><input class="filtr__pereklyuchatel" type="radio" name="f" id="f-gaming"><label class="filtr__podpis" for="f-gaming">Игровой пк</label></span><span class="filtr"><input class="filtr__pereklyuchatel" type="radio" name="f" id="f-creator"><label class="filtr__podpis" for="f-creator">Для творчества</label></span></section>
+<section aria-label="Товары" class="container kartochki">
+<a class="kartochka kartochka--nastolnyj" data-cat="desktop" href="404.html">
+  <div class="kartochka__verh"><img class="kartochka__kartinka" src="images/desktop-pc.webp" alt="Pro Station x9"><img class="ikonka ikonka--monitor kartochka__monitor" src="icons/monitor.png" alt=""></div>
+  <p class="kartochka__kategoriya">Desktop</p><h2 class="kartochka__nazvanie">Pro Station x9</h2><p class="kartochka__harakteristiki">Intel Core i9-14900K · RTX 4090 · 64 GB DDR5</p>
+  <div class="kartochka__niz"><span class="kartochka__cena">189 900 ₽</span><span class="kartochka__perehod"><img class="ikonka ikonka--shevron" src="icons/shevron.png" alt=""></span></div>
+</a>
+<a class="kartochka kartochka--noutbuk" data-cat="laptop" href="404.html">
+  <div class="kartochka__verh"><img class="kartochka__kartinka" src="images/laptop.webp" alt="SlimBook Air 15"><img class="ikonka ikonka--monitor kartochka__monitor" src="icons/monitor.png" alt=""></div>
+  <p class="kartochka__kategoriya">Ноутбук</p><h2 class="kartochka__nazvanie">SlimBook Air 15</h2><p class="kartochka__harakteristiki">AMD Ryzen 9 7940HS · RX 7600M · 32 GB</p>
+  <div class="kartochka__niz"><span class="kartochka__cena">94 500 ₽</span><span class="kartochka__perehod"><img class="ikonka ikonka--shevron" src="icons/shevron.png" alt=""></span></div>
+</a>
+<a class="kartochka kartochka--stanciya" data-cat="station" href="404.html">
+  <div class="kartochka__verh"><img class="kartochka__kartinka" src="images/workstation.webp" alt="WorkStation Z7"><img class="ikonka ikonka--monitor kartochka__monitor" src="icons/monitor.png" alt=""></div>
+  <p class="kartochka__kategoriya">Рабочая станция</p><h2 class="kartochka__nazvanie">WorkStation Z7</h2><p class="kartochka__harakteristiki">Xeon W9-3595X · A4000 · 128 GB ECC</p>
+  <div class="kartochka__niz"><span class="kartochka__cena">312 000 ₽</span><span class="kartochka__perehod"><img class="ikonka ikonka--shevron" src="icons/shevron.png" alt=""></span></div>
+</a>
+<a class="kartochka kartochka--minipk" data-cat="mini" href="404.html">
+  <div class="kartochka__verh"><img class="kartochka__kartinka" src="images/mini-pc.webp" alt="MiniCore M4"><img class="ikonka ikonka--monitor kartochka__monitor" src="icons/monitor.png" alt=""></div>
+  <p class="kartochka__kategoriya">Мини-ПК</p><h2 class="kartochka__nazvanie">MiniCore M4</h2><p class="kartochka__harakteristiki">Intel Core Ultra 7 · Iris Xe · 16 GB</p>
+  <div class="kartochka__niz"><span class="kartochka__cena">42 300 ₽</span><span class="kartochka__perehod"><img class="ikonka ikonka--shevron" src="icons/shevron.png" alt=""></span></div>
+</a>
+<a class="kartochka kartochka--igrovoj" data-cat="gaming" href="404.html">
+  <div class="kartochka__verh"><img class="kartochka__kartinka" src="images/gaming-pc.webp" alt="GamingRig Titan"><img class="ikonka ikonka--monitor kartochka__monitor" src="icons/monitor.png" alt=""></div>
+  <p class="kartochka__kategoriya">Игровой ПК</p><h2 class="kartochka__nazvanie">GamingRig Titan</h2><p class="kartochka__harakteristiki">AMD Ryzen 9 7950X · RTX 4080 Super · 64 GB</p>
+  <div class="kartochka__niz"><span class="kartochka__cena">256 700 ₽</span><span class="kartochka__perehod"><img class="ikonka ikonka--shevron" src="icons/shevron.png" alt=""></span></div>
+</a>
+<a class="kartochka kartochka--tvorchestvo" data-cat="creator" href="404.html">
+  <div class="kartochka__verh"><img class="kartochka__kartinka" src="images/creator-pc.webp" alt="Creator Studio Pro"><img class="ikonka ikonka--monitor kartochka__monitor" src="icons/monitor.png" alt=""></div>
+  <p class="kartochka__kategoriya">Для творчества</p><h2 class="kartochka__nazvanie">Creator Studio Pro</h2><p class="kartochka__harakteristiki">Intel Core i7-14700K · RTX 4070 Ti · 64 GB</p>
+  <div class="kartochka__niz"><span class="kartochka__cena">178 400 ₽</span><span class="kartochka__perehod"><img class="ikonka ikonka--shevron" src="icons/shevron.png" alt=""></span></div>
+</a>
+</section>
+</main>
+<footer class="podval">
+  <div class="container"><a class="brend" href="index.html"><img src="icons/logo.png" alt=""><span>КОМП<span class="zhelty">ЛЮКС</span></span></a></div>
+</footer>
+</body>
+</html>

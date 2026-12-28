@@ -1,0 +1,107 @@
+.brend {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 15px;
+  font-size: 24px;
+  color: $white;
+
+  img { width: 50px; height: 50px; }
+}
+
+.shapka {
+  border-bottom: 2px solid $surface;
+
+  &__vnutri {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    grid-template-areas: 'brend menyu knopka';
+    align-items: center;
+    column-gap: 20px;
+    min-height: 68px;
+  }
+
+  .brend { grid-area: brend; justify-self: start; }
+
+  &__menyu {
+    grid-area: menyu;
+    display: grid;
+    grid-auto-flow: column;
+    gap: clamp(24px, 4.9vw, 70px);
+  }
+
+  &__ssylka {
+    font-size: 16px;
+    color: $gray;
+    transition: color 0.2s;
+
+    &:hover { color: $white; }  }
+
+  &__knopka { grid-area: knopka; justify-self: end; }
+
+  &__pereklyuchatel {
+    grid-area: brend;
+    width: 0;
+    height: 0;
+    margin: 0;
+    opacity: 0;
+  }
+
+  &__burger {
+    display: none;
+    grid-area: burger;
+    justify-self: end;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+    background:
+      linear-gradient($white 0 0) top / 100% 2px no-repeat,
+      linear-gradient($white 0 0) center / 100% 2px no-repeat,
+      linear-gradient($white 0 0) bottom / 100% 2px no-repeat;
+  }
+
+  &__pereklyuchatel:focus-visible ~ &__burger {
+    outline: 2px solid $amber;
+    outline-offset: 4px;
+  }
+}
+
+@include do($bp-md) {
+  .shapka {
+    &__vnutri {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'brend burger' 'menyu menyu' 'knopka knopka';
+      padding-block: 10px;
+    }
+
+    &__burger { display: block; }
+
+    &__menyu {
+      display: none;
+      grid-auto-flow: row;
+      gap: 6px;
+      padding: 14px 0 10px;
+    }
+
+    &__ssylka { padding: 8px 0; font-size: 18px; }
+
+    &__knopka { display: none; justify-self: start; margin-bottom: 10px; }
+
+    &__pereklyuchatel:checked ~ &__menyu { display: grid; }
+    &__pereklyuchatel:checked ~ &__knopka { display: inline-grid; }
+  }
+}
+
+@include do($bp-xs) {
+  .brend { font-size: 20px; gap: 10px; img { width: 40px; height: 40px; } }
+}
+
+@include from($bp-maket) {
+  .shapka__vnutri { padding-top: 2px; }
+  .shapka__menyu { margin-top: 32px; }
+
+  // в макете на главной и в каталоге меню стоит на 20px левее
+  body:has(.glavnaya) .shapka__menyu,
+  body:has(.magazin) .shapka__menyu { margin: 33px 40px 0 0; }
+}

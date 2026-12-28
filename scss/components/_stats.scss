@@ -1,0 +1,27 @@
+.statistika {
+  background: $surface;
+  border-block: 2px solid $muted;
+
+  &__vnutri {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px;
+    min-height: 96px;
+    padding-block: 12px 10px;
+  }
+
+  &__chislo { font-size: clamp(28px, 2.7778vw, 40px); font-weight: 700; line-height: 1.3; color: $amber; }
+  &__podpis { font-size: 16px; font-weight: 600; color: $muted; }
+}
+
+@include do($bp-md) {
+  .statistika__vnutri { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 20px; gap: 20px; min-height: 0; }
+}
+
+@include do($bp-xs) {
+  .statistika__podpis { font-size: 13px; line-height: 18px; }
+}
+
+@include from($bp-maket) {
+  .statistika__punkt { padding-left: 1px; }
+}

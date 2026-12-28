@@ -1,0 +1,29 @@
+
+.prizyv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 30px;
+  min-height: 163px;
+  padding: 0 45px;
+  background: $surface;
+  border: 1px solid $amber;
+  border-radius: 45px;
+
+  &__nazvanie { font-size: clamp(24px, 2.5vw, 36px); font-weight: 700; }
+  &__tekst { margin-top: 12px; font-size: clamp(16px, 1.3889vw, 20px); font-weight: 700; color: $muted; }
+  .knopka { padding: 0 35px; }
+}
+
+@include do($bp-md) {
+  .prizyv {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    padding: 30px 24px;
+    border-radius: 30px;
+  }
+}
+
+@include do($bp-xs) {
+  .prizyv { gap: 20px; justify-items: stretch; padding: 24px 20px; }
+}

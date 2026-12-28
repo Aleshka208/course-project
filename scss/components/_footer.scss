@@ -1,0 +1,14 @@
+.podval {
+  background: $surface;
+  border-top: 2px solid $muted;
+
+  .container {
+    display: grid;
+    align-items: center;
+    min-height: 98px;
+  }
+}
+
+@include do($bp-xs) {
+  .podval .container { min-height: 73px; }
+}

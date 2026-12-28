@@ -1,0 +1,127 @@
+
+.kartochka {
+  container-type: inline-size;
+  --u: calc((100cqw + 4px) / 400);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto;
+  aspect-ratio: 1 / 1;
+  background: $surface;
+  border: 2px solid $muted;
+  border-radius: 30px;
+  transition: border-color 0.2s;
+
+  &:hover { border-color: $amber; }
+
+  &__verh {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    height: calc(218 * var(--u));
+  }
+
+  &__kartinka {
+    grid-area: 1 / 1;
+    z-index: 1;
+    justify-self: start;
+    max-width: none;
+    margin: calc((var(--y) - 2) * var(--u)) 0 0 calc((var(--x) - 2) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    object-fit: cover;
+    object-position: var(--op, center);
+  }
+
+  &__monitor {
+    grid-area: 1 / 2;
+    width: calc(40 * var(--u));
+    height: calc(40 * var(--u));
+    margin: calc(28 * var(--u)) calc(28 * var(--u)) 0 0;
+    color: $amber;
+  }
+
+  &__kategoriya,
+  &__nazvanie,
+  &__harakteristiki { margin: 0 calc(17 * var(--u)); }
+
+  &__kategoriya { font-size: calc(20 * var(--u)); color: $muted; }
+  &__nazvanie { margin-top: calc(4 * var(--u)); font-size: calc(24 * var(--u)); font-weight: 700; }
+  &__harakteristiki { align-self: start; margin-top: calc(10 * var(--u)); font-size: max(12px, calc(16 * var(--u))); color: $muted; }
+
+  &__niz {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    margin: 0 calc(31 * var(--u)) calc(28 * var(--u)) calc(17 * var(--u));
+  }
+
+  &__cena { margin-top: calc(-3 * var(--u)); font-size: calc(20 * var(--u)); font-weight: 700; }
+
+  &__perehod {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    width: calc(40 * var(--u));
+    height: calc(40 * var(--u));
+    border-radius: 50%;
+    background: $amber;
+    color: $surface;
+  }
+
+  &--nastolnyj { --x: 114; --y: 38; --w: 156; --h: 203; }
+  &--minipk { --x: 80; --y: 50; --w: 218; --h: 141; --op: 50% 89.2%; }
+  &--noutbuk { --x: 86; --y: 68; --w: 235; --h: 143; --op: left center; }
+  &--igrovoj { --x: 111; --y: 17; --w: 203; --h: 203; }
+  &--stanciya { --x: 121; --y: 38; --w: 165; --h: 203; }
+  &--tvorchestvo { --x: 98; --y: 17; --w: 203; --h: 203; }
+}
+
+.kartochki {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+
+@include do($bp-md) {
+  .kartochki { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+
+@include do(600px) {
+  .kartochki { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+
+@include do($bp-xs) {
+  .kartochki { gap: 30px; }
+
+  .kartochka {
+    --u: 1px;
+    aspect-ratio: auto;
+    height: 400px;
+    grid-template-rows: auto auto auto 1fr auto;
+    border-radius: 30px;
+
+    &__verh { height: 210px; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+    &__kartinka {
+      grid-area: 1 / 1;
+      justify-self: center;
+      width: calc(var(--w) * 0.8816px);
+      height: calc(var(--h) * 0.8816px);
+      margin: var(--my) 0 0 0;
+    }
+    &__monitor, &__perehod { display: none; }
+
+    &__kategoriya, &__nazvanie, &__harakteristiki { margin-inline: 38px 24px; }
+    &__kategoriya { margin-top: 2px; font-size: 18px; }
+    &__nazvanie { margin-top: 7px; font-size: 20px; }
+    &__harakteristiki { margin-top: 9px; font-size: 16px; }
+    &__niz { grid-template-columns: minmax(0, 1fr); margin: 0 24px 36px 38px; }
+    &__cena { font-size: 20px; }
+
+    &--nastolnyj { --my: 48px; }
+    &--minipk { --my: 56px; }
+    &--noutbuk { --my: 75px; }
+    &--igrovoj { --my: 67px; }
+    &--stanciya { --my: 22px; }
+    &--tvorchestvo { --my: 27px; }
+  }
+}

@@ -1,0 +1,49 @@
+
+.plitka {
+  container-type: inline-size;
+  --u: calc((100cqw + 4px) / 290);
+  background: $surface;
+  border: 2px solid $muted;
+  border-radius: 25px;
+  transition: border-color 0.2s;
+
+  &:hover { border-color: $amber; }
+
+  &__vnutri {
+    display: grid;
+    grid-template-columns: calc(var(--l) * var(--u)) minmax(0, 1fr);
+    align-items: start;
+    height: calc(136 * var(--u));
+  }
+
+  &__svedeniya {
+    display: grid;
+    grid-auto-flow: row;
+    align-content: start;
+    justify-items: start;
+    gap: calc(4 * var(--u));
+    padding: calc(17 * var(--u)) 0 0 calc(14 * var(--u));
+    font-size: calc(16 * var(--u));
+    white-space: nowrap;
+  }
+
+  &__ikonka { width: calc(20 * var(--u)); height: calc(20 * var(--u)); color: $muted; }
+  &__nazvanie, &__cena { margin-top: calc(1 * var(--u)); }
+  &__kategoriya { color: $muted; }
+  &__nazvanie { font-weight: 700; }
+  &__cena { font-weight: 700; color: $amber; }
+
+  &__kartinka {
+    margin-top: calc((var(--t) - 2) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    object-fit: cover;
+    object-position: var(--op, center);
+    max-width: none;
+  }
+
+  &--nastolnyj { --l: 155; --t: 9; --w: 94; --h: 122; }
+  &--noutbuk { --l: 145; --t: 40; --w: 135; --h: 82; --op: left center; }
+  &--stanciya { --l: 150; --t: 9; --w: 99; --h: 122; }
+  &--minipk { --l: 131; --t: 29; --w: 139; --h: 90; --op: 50% 89.2%; }
+}

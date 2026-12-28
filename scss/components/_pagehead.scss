@@ -1,0 +1,34 @@
+.zagolovok {
+  padding: 40px 0;
+
+  &__metka { font-size: 20px; font-weight: 700; color: $gray; }
+  &__nazvanie { margin-top: 40px; font-size: clamp(36px, 5vw, 72px); font-weight: 800; line-height: 1.1; }
+  &__opisanie { max-width: 662px; margin-top: 40px; font-size: clamp(17px, 1.6667vw, 24px); font-weight: 600; }
+}
+
+@include do($bp-sm) {
+  .zagolovok {
+    padding: 28px 0;
+    &__metka { font-size: 16px; }
+    &__nazvanie, &__opisanie { margin-top: 20px; }
+  }
+}
+
+
+@include do($bp-xs) {
+  .zagolovok {
+    padding: 60px 0 30px;
+
+    &__metka { font-size: 20px; }
+    &__nazvanie { margin-top: 30px; font-size: clamp(32px, 12.8vw, 72px); }
+    &__opisanie { margin-top: 30px; font-size: 18px; }
+  }
+
+  .magazin .zagolovok__nazvanie { font-size: clamp(36px, 16.875vw, 72px); }
+}
+
+@include from($bp-maket) {
+  .zagolovok__metka,
+  .zagolovok__opisanie { margin-left: 7px; }
+  .zagolovok__nazvanie { margin-left: 10px; }
+}

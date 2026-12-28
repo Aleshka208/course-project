@@ -1,0 +1,83 @@
+.preimushchestva {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 40px;
+}
+
+.preimushchestvo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-height: 230px;
+  padding: 13px 18px 10px;
+  background: $surface;
+  border-radius: 30px;
+
+  &__nomer { font-size: 48px; font-weight: 800; line-height: 1.37; color: $amber-dark; }
+  &__nazvanie { margin-top: 20px; font-size: 24px; font-weight: 700; }
+  &__tekst { margin-top: 20px; font-size: 18px; color: $muted; }
+}
+
+.polosa {
+  margin-top: 36px;
+  background: $surface;
+  border-top: 2px solid $muted;
+
+  &__vnutri {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    min-height: 216px;
+    align-items: start;
+    padding-block: 34px 0;
+  }
+}
+
+.fakt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-content: start;
+  gap: 15px;
+  max-width: 431px;
+  justify-self: center;
+
+  &__ikonka {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: $amber-dark;
+    color: $amber;
+  }
+
+  &__nazvanie { font-size: 20px; font-weight: 700; }
+  &__tekst { margin-top: 5.7px; color: $muted; }
+}
+
+@include do($bp-lg) {
+  .preimushchestva { gap: 24px; }
+  .polosa__vnutri { gap: 24px; min-height: 0; padding-bottom: 34px; }
+}
+
+@include do($bp-sm) {
+  .preimushchestva, .polosa__vnutri { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .polosa__vnutri { padding-block: 24px; }
+  .preimushchestvo { min-height: 0; padding: 14px 20px 22px; border-radius: 24px; }
+  .preimushchestvo__nomer { font-size: 36px; }
+  .preimushchestvo__nazvanie, .preimushchestvo__tekst { margin-top: 12px; }
+  .polosa { margin-top: 32px; }
+  .fakt { justify-self: start; max-width: none; }
+}
+
+@include from($bp-maket) {
+  .preimushchestvo:nth-child(2) {
+    .preimushchestvo__nazvanie { margin-top: 15px; }
+    .preimushchestvo__tekst { margin-top: 25px; }
+  }
+
+  .polosa__vnutri { padding-top: 26px; }
+  .fakt:first-child { margin-top: 8px; }
+  .fakt:nth-child(2) { margin-left: 80px; }
+}

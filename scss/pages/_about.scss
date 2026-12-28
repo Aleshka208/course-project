@@ -1,0 +1,6 @@
+.pochemu .zagolovok__opisanie { max-width: 610px; }
+.pochemu .preimushchestva { margin-top: 15px; }
+
+@include do($bp-sm) {
+  .pochemu .preimushchestva { margin-top: 0; }
+}

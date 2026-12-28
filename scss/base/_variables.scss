@@ -1,0 +1,27 @@
+$bg: #141110;
+$surface: #272322;
+$muted: #4e4846;
+$amber: #feaa07;
+$amber-dark: #9d6700;
+$gray: #a2a2a2;
+$white: #ffffff;
+$font: 'Manrope', Arial, sans-serif;
+
+$bp-xl: 1279px;
+$bp-lg: 1100px;
+$bp-md: 900px;
+$bp-sm: 700px;
+$bp-xs: 480px;
+
+@mixin do($width) {
+  @media (max-width: #{$width}) {
+    @content;
+  }
+}
+
+// ширина макета Figma
+$bp-maket: 1440px;
+
+@mixin from($width) {
+  @media (min-width: $width) { @content; }
+}

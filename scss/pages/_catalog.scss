@@ -1,0 +1,6 @@
+.magazin .filtry { margin-top: 0; }
+.magazin .kartochki { margin-block: 40px; }
+
+@include do($bp-sm) {
+  .magazin .kartochki { margin-block: 30px; }
+}

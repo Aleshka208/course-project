@@ -1,0 +1,5 @@
+.stranica-uslug .uslugi { margin-top: 0; }
+
+@include do($bp-sm) {
+  .stranica-uslug .kontakty { margin-block: 40px; }
+}

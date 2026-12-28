@@ -1,0 +1,101 @@
+.uslugi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.usluga {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: start;
+  min-height: 270px;
+  padding: 26px 44px 19px 36px;
+  background: $surface;
+  border: 1px solid $amber;
+  border-radius: 30px;
+
+  &__ikonka { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 10px; background: $amber-dark; color: $amber; }
+  &__nazvanie { margin-top: 20px; font-size: 24px; font-weight: 700; }
+  &__tekst { margin-top: 20px; font-size: 16px; color: $muted; }
+
+  &__niz {
+    justify-self: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 15px;
+    padding-top: 20px;
+
+    .podrobnee { width: 162px; margin-top: 4px; }
+  }
+
+  &__cena { font-size: 20px; font-weight: 700; }
+}
+
+.kontakty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px clamp(280px, 22.85vw, 329px);
+  margin-block: clamp(40px, 13.1944vw, 190px) clamp(40px, 13.125vw, 189px);
+  background: $surface;
+  border: 1px solid $amber;
+  border-radius: 45px;
+
+  &__osnova {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    align-content: start;
+    padding: 103px 27px 58px 26px;
+
+    .knopka { margin-top: 53px; padding: 0 18px; }
+  }
+
+  &__nazvanie { font-size: clamp(24px, 2.5vw, 36px); font-weight: 700; }
+  &__tekst { max-width: 785px; margin-top: 24px; font-size: clamp(16px, 1.3889vw, 20px); color: $muted; }
+
+  &__liniya { background: $muted; margin-block: 23px 21px; }
+  &__bokovaya { padding: 55px 37px 40px 40px; }
+  &__metka { margin-bottom: 12.7px; font-size: 20px; letter-spacing: 0.1em; color: $muted; }
+
+  &__punkt {
+    padding: 9px 0 8px 10px;
+    border-bottom: 1px solid $muted;
+
+    &:last-child { border-bottom: 0; }
+    span { display: block; font-size: 16px; line-height: 21px; color: $muted; }
+    .kontakty__ssylka { transition: color 0.2s; &:hover { color: $amber; } }
+    b { display: block; font-size: 18px; line-height: 24px; font-weight: 500; overflow-wrap: anywhere; }
+  }
+}
+
+@include do(1000px) {
+  .kontakty {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 30px;
+
+    &__osnova { padding: 40px 24px; }
+    &__liniya { height: 1px; margin: 0 24px; }
+    &__bokovaya { padding: 30px 24px; }
+  }
+}
+
+@include do($bp-md) {
+  .uslugi { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .usluga { min-height: 0; padding: 24px 22px; }
+}
+
+@include do($bp-xs) {
+  .usluga__niz { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px; }
+  .kontakty { &__osnova .knopka { justify-self: stretch; } }
+}
+
+@include from($bp-maket) {
+  .usluga:nth-child(n+3) .usluga__niz .podrobnee { margin: 0 0 4px; }
+
+  .kontakty__osnova { padding-top: 102px; }
+  .kontakty__tekst { margin-top: 25px; }
+  .kontakty__bokovaya { padding-top: 51px; }
+  .kontakty__metka { margin-bottom: 14px; }
+  .kontakty__punkt:last-child { padding-left: 8px; }
+}

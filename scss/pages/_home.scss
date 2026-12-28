@@ -1,0 +1,80 @@
+.geroj {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 40px;
+  padding-block: clamp(40px, 11.1111vw, 160px) clamp(40px, 10.0694vw, 145px);
+
+  &__nazvanie { font-size: clamp(38px, 5vw, 88px); font-weight: 800; line-height: 1.1; }
+  &__tekst { margin-top: 51px; font-size: clamp(17px, 1.6667vw, 24px); font-weight: 600; }
+
+  &__knopki {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 30px;
+    margin-top: 51px;
+  }
+
+  &__plitki {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    align-self: start;
+    margin-top: 110px;
+  }
+}
+
+.razdel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px;
+  margin-top: 71px;
+
+  &__metka { font-size: 20px; font-weight: 700; color: $surface; }
+  &__nazvanie { margin-top: 60px; font-size: clamp(26px, 2.2222vw, 32px); font-weight: 700; }
+  .ssylka-vse { margin-bottom: -7px; }
+}
+
+.razdel + .kartochki { margin-top: 74px; }
+.prizyv { margin-block: 111px 90px; }
+
+@include do($bp-lg) {
+  .geroj { grid-template-columns: minmax(0, 1fr); }
+  .geroj__tekst, .geroj__knopki { margin-top: 30px; }
+  .geroj__plitki { margin-top: 0; }
+  .geroj__plitki { gap: 24px; }
+}
+
+@include do($bp-md) {
+  .prizyv { margin-block: 72px 64px; }
+}
+
+@include do($bp-sm) {
+  .geroj { gap: 32px; }
+  .geroj__plitki { gap: 16px; }
+  .geroj__knopki { grid-auto-flow: row; justify-content: stretch; gap: 14px; }
+  .razdel { margin-top: 40px; &__nazvanie { margin-top: 30px; } .ssylka-vse { margin-bottom: 0; } }
+  .razdel + .kartochki { margin-top: 30px; }
+  .prizyv { margin-block: 40px; }
+}
+
+@include do(520px) {
+  .geroj__plitki { grid-template-columns: minmax(0, 1fr); }
+}
+
+@include do($bp-xs) {
+  .razdel { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 12px; }
+  .razdel__nazvanie { margin-top: 16px; }
+}
+
+@media (min-width: 601px) and (max-width: 899px) {
+  .glavnaya .kartochki .kartochka:nth-child(3) { display: none; }
+}
+
+@include from($bp-maket) {
+  .geroj__nazvanie { font-size: 72px; }
+  .geroj__soderzhimoe { padding-left: 5px; }
+  .razdel .ssylka-vse { margin-right: 7px; }
+}

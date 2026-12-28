@@ -1,0 +1,77 @@
+
+.oshibka {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 40px;
+  padding-block: clamp(40px, 8vw, 120px) clamp(40px, 7vw, 100px);
+
+  &__metka { font-size: 20px; font-weight: 700; color: $gray; }
+  &__nazvanie { margin-top: 40px; font-size: clamp(38px, 5vw, 88px); font-weight: 800; line-height: 1.1; }
+  &__tekst { max-width: 560px; margin-top: 40px; font-size: clamp(17px, 1.67vw, 26px); font-weight: 600; }
+
+  &__knopki {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 30px;
+    margin-top: 51px;
+  }
+
+  &__kartinka { width: 100%; height: auto; }
+}
+
+.perehody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-bottom: clamp(56px, 7vw, 100px);
+
+  &__nazvanie { font-size: clamp(24px, 2.2vw, 40px); font-weight: 700; }
+
+  &__spisok {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px;
+  }
+}
+
+.perehod {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 24px;
+  background: $surface;
+  border: 2px solid $muted;
+  border-radius: 25px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 700;
+  transition: border-color 0.2s, color 0.2s;
+
+  .ikonka { color: $amber; }
+  &:hover { border-color: $amber; color: $amber; }
+}
+
+@include do($bp-lg) {
+  .oshibka { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .oshibka__tekst, .oshibka__knopki { margin-top: 30px; }
+  .perehody__spisok { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+
+@include do($bp-sm) {
+  .oshibka { gap: 32px; }
+  .oshibka__metka { font-size: 16px; }
+  .oshibka__nazvanie { margin-top: 20px; }
+  .oshibka__knopki { grid-auto-flow: row; justify-content: stretch; gap: 14px; }
+  .perehody__spisok { gap: 16px; }
+}
+
+@include do($bp-xs) {
+  .perehody__spisok { grid-template-columns: minmax(0, 1fr); }
+  .perehod { padding: 18px 20px; }
+}
+
+@include from($bp-maket) {
+  .oshibka__nazvanie { font-size: 72px; }
+}

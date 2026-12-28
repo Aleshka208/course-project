@@ -1,0 +1,82 @@
+.filtry {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 20px;
+}
+
+.filtr {
+  display: grid;
+
+  &__pereklyuchatel { grid-area: 1 / 1; appearance: none; width: 0; height: 0; margin: 0; opacity: 0; }
+
+  &__podpis {
+    grid-area: 1 / 1;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    padding: 9px 16px;
+    border: 2px solid $muted;
+    border-radius: 29px;
+    background: $surface;
+    color: $muted;
+    font-size: clamp(16px, 1.6667vw, 24px);
+    text-align: center;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+
+    &:hover { color: $white; border-color: $white; }
+  }
+
+  &__pereklyuchatel:checked + &__podpis { background: $amber; border-color: $amber; color: $bg; }
+  &__pereklyuchatel:focus-visible + &__podpis { outline: 2px solid $white; outline-offset: 2px; }
+}
+
+.magazin {
+  &:has(#f-desktop:checked) .kartochka:not([data-cat='desktop']),
+  &:has(#f-laptop:checked) .kartochka:not([data-cat='laptop']),
+  &:has(#f-station:checked) .kartochka:not([data-cat='station']),
+  &:has(#f-gaming:checked) .kartochka:not([data-cat='gaming']),
+  &:has(#f-mini:checked) .kartochka:not([data-cat='mini']),
+  &:has(#f-creator:checked) .kartochka:not([data-cat='creator']) { display: none; }
+}
+
+
+@include do(1399px) {
+  .filtry { grid-auto-flow: row; justify-content: stretch; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .filtr:last-child { grid-column: span 2; }
+  .filtr__podpis { padding: 8px 8px; font-size: 16px; white-space: nowrap; }
+}
+
+@media (min-width: 701px) and (max-width: 820px) {
+  .filtry { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filtr:last-child { grid-column: span 3; }
+}
+
+@include do($bp-sm) {
+  .filtry { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .filtr:last-child { grid-column: auto; }
+  .filtr:first-child { grid-column: span 2; }
+  .filtr__podpis { padding: 8px 12px; white-space: normal; }
+}
+
+@include do($bp-xs) {
+  .filtr__podpis { padding: 8px 6px; font-size: 14px; white-space: nowrap; }
+}
+
+@include from($bp-maket) {
+  .filtry { gap: 0; }
+  .filtr__podpis { white-space: nowrap; }
+
+  // ширина каждой кнопки и отступ перед ней, как в макете
+  .filtr:nth-child(1) { width: 80px; margin-left: 0px; }
+  .filtr:nth-child(2) { width: 132px; margin-left: 24px; }
+  .filtr:nth-child(3) { width: 136px; margin-left: 15px; }
+  .filtr:nth-child(4) { width: 236px; margin-left: 15px; }
+  .filtr:nth-child(5) { width: 137px; margin-left: 15px; }
+  .filtr:nth-child(6) { width: 168px; margin-left: 24px; }
+  .filtr:nth-child(7) { width: 221px; margin-left: 24px; }
+
+  .filtr:nth-child(2) .filtr__podpis,
+  .filtr:nth-child(5) .filtr__podpis { padding: 9px 18px 9px 14px; }
+}
